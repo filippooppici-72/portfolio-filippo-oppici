@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Modifica contenuti — Portfolio Filippo Oppici</title>
+<style>
+  :root{--bg:#0a0a0a;--card:#161616;--line:#2a2a2a;--txt:#f2f2f2;--dim:#a8a8a8;--yel:#d6ff3f}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--txt);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5}
+  main{max-width:720px;margin:0 auto;padding:24px 18px 80px}
+  h1{font-size:1.6rem;margin:8px 0 4px}
+  h2{font-size:1.05rem;margin:28px 0 10px;color:var(--yel);text-transform:uppercase;letter-spacing:.06em}
+  p{color:var(--dim)}
+  label{display:block;font-size:.85rem;color:var(--dim);margin:14px 0 4px}
+  input,textarea{width:100%;background:var(--card);border:1px solid var(--line);border-radius:10px;color:var(--txt);padding:12px;font-size:1rem;font-family:inherit}
+  textarea{min-height:90px;resize:vertical}
+  button{background:var(--yel);color:#0a0a0a;border:0;border-radius:999px;padding:14px 26px;font-size:1rem;font-weight:700;cursor:pointer;width:100%;margin-top:22px}
+  button:disabled{opacity:.5}
+  .ghost{background:transparent;color:var(--dim);border:1px solid var(--line);font-weight:400}
+  .box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:16px}
+  .box ol{margin:8px 0;padding-left:20px;color:var(--dim)}
+  a{color:var(--yel)}
+  #stato{margin-top:14px;min-height:1.4em}
+  .ok{color:var(--yel)} .err{color:#ff7a7a}
+  code{background:#222;padding:1px 6px;border-radius:6px}
+</style>
+</head>
+<body>
+<main>
+  <h1>Modifica contenuti</h1>
+  <p>Portfolio Filippo Oppici. Cambia i testi qui sotto e premi Salva: la modifica viene registrata su GitHub e il sito si aggiorna da solo in circa un minuto.</p>
+
+  <div class="box" id="boxToken">
+    <strong>Primo accesso: collega GitHub</strong>
+    <ol>
+      <li>Apri <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com/settings/personal-access-tokens/new</a> e accedi con il tuo account GitHub.</li>
+      <li>Nome: <code>Portfolio admin</code>. Scadenza: scegli tu (es. 1 anno).</li>
+      <li>In <em>Repository access</em> scegli <em>Only select repositories</em> e seleziona solo <code>portfolio-filippo-oppici</code>.</li>
+      <li>In <em>Permissions → Repository permissions</em> imposta <em>Contents</em> su <em>Read and write</em>. Nient'altro.</li>
+      <li>Genera il token, copialo e incollalo qui sotto. Resta salvato solo in questo browser, non viene mai scritto nel sito.</li>
+    </ol>
+    <label for="token">Token GitHub</label>
+    <input id="token" type="password" autocomplete="off" placeholder="github_pat_...">
+    <button id="collega" type="button">Collega e carica i contenuti</button>
+  </div>
+
+  <form id="form" hidden>
+    <h2>Hero (prima schermata)</h2>
+    <label>Sottotitolo</label><input data-path="hero.sottotitolo">
+    <label>Parola in evidenza (gialla, corsivo)</label><input data-path="hero.parolaInEvidenza">
+    <label>Testo pulsante</label><input data-path="hero.pulsante">
+
+    <h2>Contatti</h2>
+    <label>Email</label><input data-path="contatti.email" type="email">
+    <label>Telefono</label><input data-path="contatti.telefono" type="tel">
+    <label>Link LinkedIn</label><input data-path="contatti.linkedin" type="url">
+    <label>Link Instagram personale</label><input data-path="contatti.instagram" type="url">
+
+    <h2>Link dei reel</h2>
+    <div id="reel"></div>
+
+    <h2>Descrizioni case study (pagina Lavori)</h2>
+    <div id="case"></div>
+
+    <button id="salva" type="submit">Salva e pubblica</button>
+    <button id="scollega" type="button" class="ghost">Scollega GitHub da questo browser</button>
+  </form>
+  <p id="stato" role="status"></p>
+</main>
+<script>
+var OWNER = 'filippooppici-72', REPO = 'portfolio-filippo-oppici', PATH = 'content.json', BRANCH = 'main';
+var stato = document.getElementById('stato');
+var contenuto = null, shaCorrente = null;
+function token() { return localStorage.getItem('gh_token') || ''; }
+function msg(t, cls) { stato.textContent = t; stato.className = cls || ''; }
+function api(url, opts) {
+  opts = opts || {};
+  opts.headers = Object.assign({ 'Authorization': 'Bearer ' + token(), 'Accept': 'application/vnd.github+json' }, opts.headers || {});
+  return fetch(url, opts);
+}
+function b64encode(str) { return btoa(unescape(encodeURIComponent(str))); }
+function b64decode(b64) { return decodeURIComponent(escape(atob(b64.replace(/\n/g, '')))); }
+
+function carica() {
+  msg('Carico i contenuti da GitHub…');
+  return api('https://api.github.com/repos/' + OWNER + '/' + REPO + '/contents/' + PATH + '?ref=' + BRANCH)
+    .then(function (r) {
+      if (r.status === 401 || r.status === 403) throw new Error('Token non valido o senza permessi su questa repository. Ricontrolla i passaggi qui sopra.');
+      if (!r.ok) throw new Error('GitHub ha risposto ' + r.status);
+      return r.json();
+    })
+    .then(function (d) {
+      shaCorrente = d.sha;
+      contenuto = JSON.parse(b64decode(d.content));
+      riempi();
+      document.getElementById('boxToken').hidden = true;
+      document.getElementById('form').hidden = false;
+      msg('Contenuti caricati. Modifica e premi Salva.', 'ok');
+    })
+    .catch(function (e) { msg(e.message, 'err'); });
+}
+function riempi() {
+  document.querySelectorAll('[data-path]').forEach(function (el) {
+    var p = el.dataset.path.split('.');
+    el.value = (contenuto[p[0]] || {})[p[1]] || '';
+  });
+  var reel = document.getElementById('reel'); reel.innerHTML = '';
+  (contenuto.linkReel || []).forEach(function (r, i) {
+    var l = document.createElement('label'); l.textContent = r.cliente + ' — ' + r.titolo;
+    var inp = document.createElement('input'); inp.type = 'url'; inp.value = r.url; inp.dataset.reel = i;
+    reel.appendChild(l); reel.appendChild(inp);
+  });
+  var cs = document.getElementById('case'); cs.innerHTML = '';
+  (contenuto.descrizioniCaseStudy || []).forEach(function (d, i) {
+    var l = document.createElement('label'); l.textContent = d.cliente;
+    var ta = document.createElement('textarea'); ta.value = d.testo; ta.dataset.case = i;
+    cs.appendChild(l); cs.appendChild(ta);
+  });
+}
+document.getElementById('collega').addEventListener('click', function () {
+  var t = document.getElementById('token').value.trim();
+  if (!t) { msg('Incolla prima il token.', 'err'); return; }
+  localStorage.setItem('gh_token', t);
+  carica();
+});
+document.getElementById('scollega').addEventListener('click', function () {
+  localStorage.removeItem('gh_token');
+  location.reload();
+});
+document.getElementById('form').addEventListener('submit', function (ev) {
+  ev.preventDefault();
+  document.querySelectorAll('[data-path]').forEach(function (el) {
+    var p = el.dataset.path.split('.');
+    contenuto[p[0]] = contenuto[p[0]] || {};
+    contenuto[p[0]][p[1]] = el.value.trim();
+  });
+  document.querySelectorAll('[data-reel]').forEach(function (el) { contenuto.linkReel[+el.dataset.reel].url = el.value.trim(); });
+  document.querySelectorAll('[data-case]').forEach(function (el) { contenuto.descrizioniCaseStudy[+el.dataset.case].testo = el.value.trim(); });
+  var btn = document.getElementById('salva'); btn.disabled = true;
+  msg('Salvo su GitHub…');
+  api('https://api.github.com/repos/' + OWNER + '/' + REPO + '/contents/' + PATH, {
+    method: 'PUT',
+    body: JSON.stringify({
+      message: 'Aggiorna contenuti dal pannello admin',
+      content: b64encode(JSON.stringify(contenuto, null, 2) + '\n'),
+      sha: shaCorrente,
+      branch: BRANCH
+    })
+  }).then(function (r) {
+    if (!r.ok) return r.json().then(function (d) { throw new Error(d.message || ('GitHub ' + r.status)); });
+    return r.json();
+  }).then(function (d) {
+    shaCorrente = d.content.sha;
+    msg('Salvato. Il sito si aggiorna da solo in circa un minuto.', 'ok');
+  }).catch(function (e) {
+    msg('Non salvato: ' + e.message + ' Se hai modificato da un altro dispositivo, ricarica la pagina e riprova.', 'err');
+  }).finally(function () { btn.disabled = false; });
+});
+if (token()) carica();
+</script>
+</body>
+</html>

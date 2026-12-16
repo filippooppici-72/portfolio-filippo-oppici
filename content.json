@@ -1,0 +1,146 @@
+{
+  "hero": {
+    "sottotitolo": "Contenuti che si fanno",
+    "parolaInEvidenza": "guardare.",
+    "pulsante": "Raccontami il tuo progetto"
+  },
+  "contatti": {
+    "email": "filippo.oppici72@gmail.com",
+    "telefono": "+39 389 949 9450",
+    "linkedin": "https://www.linkedin.com/in/filippo-oppici-2113591a3/",
+    "instagram": "https://www.instagram.com/_filooo99_/"
+  },
+  "linkReel": [
+    {
+      "cliente": "IILEVEN",
+      "titolo": "Pro vs amateur: la raccolta",
+      "url": "https://www.instagram.com/reel/Dg3CS-Oo-X7/"
+    },
+    {
+      "cliente": "IILEVEN",
+      "titolo": "All Out, drill in 20 secondi",
+      "url": "https://www.instagram.com/reel/DgxroHIopON/"
+    },
+    {
+      "cliente": "EFFEGI",
+      "titolo": "Casa con piscina a Zelo Buon Persico",
+      "url": "https://www.instagram.com/reel/DeHDc6xtRCS/"
+    },
+    {
+      "cliente": "EFFEGI",
+      "titolo": "Residenza La Torre, Cernusco",
+      "url": "https://www.instagram.com/reel/DdoWG6ANfZk/"
+    },
+    {
+      "cliente": "MTS",
+      "titolo": "In officina il motore suona diverso",
+      "url": "https://www.instagram.com/reel/DgKMy_IwbVf/"
+    },
+    {
+      "cliente": "Il Nerd dei Guanti",
+      "titolo": "Unboxing IILEVEN Adder+ X",
+      "url": "https://www.instagram.com/reel/Ddv47fdsero/"
+    },
+    {
+      "cliente": "ABC Tools",
+      "titolo": "Mister Tools reagisce",
+      "url": "https://www.instagram.com/reel/De1I094ojqG/"
+    },
+    {
+      "cliente": "MTS",
+      "titolo": "Sogni i massimi campionati?",
+      "url": "https://www.instagram.com/reel/Dd6BGloES9n/"
+    },
+    {
+      "cliente": "Il Nerd dei Guanti",
+      "titolo": "Unboxing uhlsport UltraGrip",
+      "url": "https://www.instagram.com/reel/DgmTWUEs663/"
+    },
+    {
+      "cliente": "NOIKASA",
+      "titolo": "“Venduta subito”? Occhio al prezzo",
+      "url": "https://www.instagram.com/reel/DgKnVg-kmzH/"
+    },
+    {
+      "cliente": "APL",
+      "titolo": "ADHD nell'adulto, oltre l'attenzione",
+      "url": "https://www.instagram.com/reel/Dfjlr5fCo7_/"
+    },
+    {
+      "cliente": "Silent Disco",
+      "titolo": "La reazione del pubblico in cuffia",
+      "url": "https://www.instagram.com/reel/DIyCAVGikce/"
+    },
+    {
+      "cliente": "AS Nord Ovest",
+      "titolo": "Attesa della nuova stagione",
+      "url": "https://www.instagram.com/reel/Cgbyz4LKPIh/"
+    },
+    {
+      "cliente": "Silent Disco",
+      "titolo": "Mongolfiere di giorno, disco di sera",
+      "url": "https://www.instagram.com/reel/DXRsRaeINZd/"
+    },
+    {
+      "cliente": "Valtellina Official",
+      "titolo": "3 consigli per le escursioni",
+      "url": "https://www.instagram.com/reel/DbndfzID5PP/"
+    },
+    {
+      "cliente": "MTS",
+      "titolo": "Tre parole da chi ha fatto la F1",
+      "url": "https://www.instagram.com/reel/DUifYq6DTf2/"
+    },
+    {
+      "cliente": "Valtellina Official",
+      "titolo": "L'inverno bussa in Valtellina",
+      "url": "https://www.instagram.com/reel/DgFLfBCk1J8/"
+    },
+    {
+      "cliente": "MTS",
+      "titolo": "Il sound dell'officina",
+      "url": "https://www.instagram.com/reel/DZaN6LcCLdG/"
+    },
+    {
+      "cliente": "ABC Tools",
+      "titolo": "Pasqua ABC Tools: il Biglietto d'Oro",
+      "url": "https://www.instagram.com/reel/DWONThlge72/"
+    },
+    {
+      "cliente": "IILEVEN",
+      "titolo": "Unboxing Alpha X, sound on",
+      "url": "https://www.instagram.com/reel/Dgp1YFItRFX/"
+    },
+    {
+      "cliente": "IILEVEN",
+      "titolo": "Alpha X in campo, presa ampissima",
+      "url": "https://www.instagram.com/reel/DdowAguIWfl/"
+    }
+  ],
+  "descrizioniCaseStudy": [
+    {
+      "cliente": "IILEVEN",
+      "testo": "Guanti da portiere, raccontati da chi li indossa davvero. The Hero's Job: una community che i guanti li giudica sul campo, non nei commenti. Io ci metto contenuti, risposte e newsletter. Stessa voce, ovunque."
+    },
+    {
+      "cliente": "Valtellina Official",
+      "testo": "Una valle da raccontare a chi ci vive e a chi la scopre da fuori. Contenuti in italiano e inglese su Instagram, Facebook e TikTok, più il Cammino Mariano delle Alpi nello stesso piano editoriale."
+    },
+    {
+      "cliente": "MTS",
+      "testo": "La scuola di Monza per chi vuole lavorare ai box: meccanici e ingegneri da competizione. Io racconto officina, aula e storie di chi ce l'ha fatta, senza farla sembrare una brochure."
+    },
+    {
+      "cliente": "ABC Tools",
+      "testo": "Utensili professionali dal 1913. Roba tecnica, pubblico tecnico: il lavoro è renderla guardabile senza snaturarla. Format riconoscibili, ritmo da reel, zero fuffa."
+    },
+    {
+      "cliente": "EFFEGI",
+      "testo": "Immobiliare tra Melzo, Vignate e Cernusco. Case raccontate in camera, numeri a schermo, niente giri di parole. Profilo piccolo, reel che arrivano molto più lontano."
+    },
+    {
+      "cliente": "Il Nerd dei Guanti",
+      "testo": "Il mio progetto dal 2021: guanti da portiere testati in prima persona, pro e contro detti chiari. Da qui le collaborazioni con i brand del settore, KEEPERsport compresa."
+    }
+  ]
+}
