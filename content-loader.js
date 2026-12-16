@@ -21,11 +21,21 @@
       if (c.contatti) {
         document.querySelectorAll('a[href^="mailto:"]').forEach(function (a) {
           a.href = 'mailto:' + c.contatti.email;
-          if (a.textContent.indexOf('@') > -1) a.textContent = c.contatti.email;
+          var val = a.querySelector('.val');
+          if (val && val.textContent.indexOf('@') > -1) {
+            val.childNodes.forEach(function (n) {
+              if (n.nodeType === 3 && n.textContent.indexOf('@') > -1) n.textContent = c.contatti.email + ' ';
+            });
+          }
         });
-        document.querySelectorAll('a[href^="tel:"]').forEach(function (a) {
-          a.href = 'tel:' + c.contatti.telefono.replace(/[^+\d]/g, '');
-          if (/\d/.test(a.textContent)) a.textContent = c.contatti.telefono;
+        document.querySelectorAll('a[href^="tel:"], a[href*="wa.me/"]').forEach(function (a) {
+          a.href = 'https://wa.me/' + c.contatti.telefono.replace(/\D/g, '');
+          var val = a.querySelector('.val');
+          if (val && /\d/.test(val.textContent)) {
+            val.childNodes.forEach(function (n) {
+              if (n.nodeType === 3 && /\d/.test(n.textContent)) n.textContent = c.contatti.telefono + ' ';
+            });
+          }
         });
         document.querySelectorAll('a[href*="linkedin.com"]').forEach(function (a) { a.href = c.contatti.linkedin; });
         document.querySelectorAll('a[href*="instagram.com/_filooo99_"]').forEach(function (a) { a.href = c.contatti.instagram; });
